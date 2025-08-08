@@ -238,7 +238,7 @@ async def chat_with_gemini(message: dict):
     try:
         prompt = f"User: {user_message}\nAI:"
 
-        model = genai.GenerativeModel("models/gemini-2.5-flash-preview-05-20")
+        model = genai.GenerativeModel("models/gemini-2.0-flash")
         response = model.generate_content(prompt)
         return JSONResponse(content={"response": response.text})
     except Exception as e:

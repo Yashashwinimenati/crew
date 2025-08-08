@@ -36,7 +36,7 @@ load_dotenv()
 # Environment variables with debug output
 print("🔍 LOADING ENVIRONMENT VARIABLES...")
 SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
-SMTP_PORT = int(os.getenv("SMTP_PORT", 587))
+SMTP_PORT = int(os.getenv("SMTP_PORT", 465))
 SMTP_USERNAME = os.getenv("SMTP_USERNAME", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 HR_EMAIL_SENDER = os.getenv("HR_EMAIL_SENDER", "hr@nxtwave.com")
@@ -251,8 +251,7 @@ The Recruitment Team
 
             print(f"🔗 Connecting to {SMTP_SERVER}:{SMTP_PORT}")
 
-            with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
-                server.starttls()
+            with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT) as server:
                 server.login(SMTP_USERNAME, SMTP_PASSWORD)
                 server.send_message(msg)
 
